@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import phone from "../../assets/women-safety/Phone.png";
+import phone from "../../assets/women-safety/phone.png";
 
 export default function Hero() {
   const containerRef = useRef(null);
-  
+
   // Apple-style scroll parallax for the hero image
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -16,7 +16,7 @@ export default function Hero() {
   const textScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative min-h-[120vh] bg-[#000] overflow-hidden flex flex-col items-center pt-32 md:pt-40 text-white"
     >
@@ -26,7 +26,7 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 text-center flex flex-col items-center">
-        
+
         {/* Apple-style ultra clean typography */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -54,7 +54,7 @@ export default function Hero() {
           className="mt-12 text-sm font-semibold tracking-[0.2em] text-gray-500 uppercase flex flex-col items-center gap-2"
         >
           <span>Scroll to explore</span>
-          <motion.div 
+          <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
             className="w-[1px] h-12 bg-gradient-to-b from-gray-500 to-transparent"

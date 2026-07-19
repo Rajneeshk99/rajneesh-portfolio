@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import phone from "../../assets/women-safety/Phone.png";
+import phone from "../../assets/women-safety/phone.png";
 
 export default function Solution() {
   const containerRef = useRef(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "center center"]
@@ -12,12 +12,12 @@ export default function Solution() {
 
   const textY = useTransform(scrollYProgress, [0, 1], [100, 0]);
   const textOpacity = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
-  
+
   const imageScale = useTransform(scrollYProgress, [0, 1], [0.8, 1]);
   const imageY = useTransform(scrollYProgress, [0, 1], [150, 0]);
 
   return (
-    <section 
+    <section
       ref={containerRef}
       className="relative min-h-[120vh] bg-[#050505] text-white flex flex-col items-center justify-center overflow-hidden py-32"
     >
@@ -25,7 +25,7 @@ export default function Solution() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] bg-purple-900/10 blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto w-full px-6 md:px-12 z-10 flex flex-col items-center">
-        
+
         {/* Apple-style ultra clean typography */}
         <motion.div
           style={{ y: textY, opacity: textOpacity }}
@@ -64,9 +64,9 @@ export default function Solution() {
               }}
               draggable="false"
             />
-            
+
             {/* Floating High-Tech UI Elements */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
@@ -82,13 +82,13 @@ export default function Solution() {
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.7, duration: 0.8 }}
               className="absolute bottom-[30%] -right-[10%] md:-right-[20%] z-20 bg-black/80 backdrop-blur-xl border border-green-500/30 rounded-2xl p-4 shadow-[0_0_30px_rgba(16,185,129,0.1)] flex items-center gap-4"
             >
-               <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
+              <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
                 ✓
               </div>
               <div>
