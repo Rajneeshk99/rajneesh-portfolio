@@ -1,34 +1,52 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
+import { personalInfo } from "../data/portfolio";
+import { Menu, X, Download } from "lucide-react";
+import logoImg from "../assets/logo_tight.png";
 
-const navLinks = [
+const navItems = [
   { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
-function Navbar() {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("Home");
   const location = useLocation();
   const isHome = location.pathname === "/";
 
+  // Track active section on scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!isHome) return;
 
-  // Close menu on route change
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 200;
+      for (const item of navItems) {
+        const id = item.href.replace("#", "");
+        const element = document.getElementById(id);
+        if (element) {
+          const top = element.offsetTop;
+          const height = element.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveSection(item.label);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isHome]);
+
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -40,119 +58,123 @@ function Navbar() {
     };
   }, [isOpen]);
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, href, label) => {
+    setActiveSection(label);
     if (!isHome) {
       e.preventDefault();
       window.location.href = "/" + href;
+    } else {
+      setIsOpen(false);
     }
-    setIsOpen(false);
   };
 
   return (
     <>
-      {/* Mobile Full-Screen Overlay — rendered outside the header so it's not clipped */}
-      <div
-        className={`fixed inset-0 z-[60] bg-black/[0.97] backdrop-blur-2xl transition-all duration-500 md:hidden flex flex-col items-center justify-center gap-10 ${
-          isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-      >
-        {navLinks.map((link, index) => (
-          <a
-            key={link.label}
-            href={link.href}
-            onClick={(e) => handleNavClick(e, link.href)}
-            className="text-3xl font-bold text-white hover:text-purple-400 transition-all duration-300 uppercase tracking-[6px]"
-            style={{
-              transitionDelay: isOpen ? `${index * 80}ms` : "0ms",
-              transform: isOpen ? "translateY(0)" : "translateY(20px)",
-              opacity: isOpen ? 1 : 0,
-            }}
-          >
-            {link.label}
-          </a>
-        ))}
+      {/* Floating Pill Header Wrapper */}
+      <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <div className="pointer-events-auto w-full max-w-5xl bg-white/95 backdrop-blur-md border border-[#e8eaed] rounded-full px-4 sm:px-6 py-2 shadow-[0_4px_24px_rgba(60,64,67,0.08)] flex items-center justify-between transition-all">
 
-        {/* Close button inside overlay */}
-        <button
-          onClick={() => setIsOpen(false)}
-          className="absolute top-5 right-6 w-10 h-10 flex items-center justify-center text-white"
-          aria-label="Close navigation menu"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          >
-            <line x1="4" y1="4" x2="20" y2="20" />
-            <line x1="20" y1="4" x2="4" y2="20" />
-          </svg>
-        </button>
-      </div>
+          {/* Left Brand: Custom Logo + Name + Divider */}
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="flex items-center gap-2 group focus:outline-none"
+              aria-label="Rajneesh Kumar Home"
+            >
+              <img
+                src={logoImg}
+                alt="Rajneesh Kumar Logo"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain group-hover:scale-105 transition-transform"
+              />
+              <span className="font-bold text-[15px] sm:text-base text-[#202124] tracking-tight whitespace-nowrap">
+                {personalInfo.name}
+              </span>
+            </Link>
 
-      {/* Header */}
-      <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          scrolled
-            ? "backdrop-blur-xl bg-black/60 border-b border-white/10 shadow-lg shadow-black/20"
-            : "backdrop-blur-md bg-black/30 border-b border-white/5"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto h-16 px-6 md:px-10 flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="/"
-            className="text-xl font-bold tracking-[0.25em] text-white cursor-pointer hover:text-purple-400 transition-colors duration-300"
-          >
-            RK
-          </a>
+            {/* Vertical Divider */}
+            <span className="hidden sm:inline-block h-4 w-[1px] bg-[#dadce0] mx-0.5" />
+          </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-[13px] uppercase tracking-wider text-gray-300">
-            {navLinks.map((link) => (
+          {/* Center Navigation Links (Matching Image 2) */}
+          <nav
+            className="hidden lg:flex items-center gap-1 text-[13.5px]"
+            aria-label="Main Navigation"
+          >
+            {navItems.map((link) => {
+              const isActive = activeSection === link.label;
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href, link.label)}
+                  className={`px-3.5 py-1.5 rounded-full transition-all duration-200 ${isActive
+                      ? "bg-[#e8f0fe] text-[#1a73e8] font-semibold"
+                      : "text-[#3c4043] hover:text-[#1a73e8] font-medium"
+                    }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Right Actions: Resume Button */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Blue Resume Button */}
+            <a
+              href={personalInfo.resumePath}
+              download
+              className="inline-flex items-center gap-1.5 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-xs sm:text-[13px] font-semibold px-4 py-2 rounded-full transition-all duration-200 shadow-sm hover:shadow whitespace-nowrap"
+            >
+              <Download size={14} className="stroke-[2.5]" />
+              <span>Resume</span>
+            </a>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-1.5 text-[#5f6368] hover:text-[#202124] rounded-full focus:outline-none"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+
+        </div>
+      </header>
+
+      {/* Mobile Drawer */}
+      {isOpen && (
+        <div className="fixed inset-0 z-40 bg-white lg:hidden pt-24 px-6 flex flex-col justify-between pb-10 animate-in fade-in duration-200">
+          <nav className="flex flex-col gap-2">
+            {navItems.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="relative hover:text-purple-400 transition-all duration-300 py-1 group"
+                onClick={(e) => handleNavClick(e, link.href, link.label)}
+                className={`py-3 px-4 text-base font-medium rounded-2xl transition-colors ${activeSection === link.label
+                    ? "bg-[#e8f0fe] text-[#1a73e8] font-semibold"
+                    : "text-[#202124] hover:bg-[#f8f9fa]"
+                  }`}
               >
                 {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-purple-500 transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
           </nav>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative w-10 h-10 flex flex-col justify-center items-center gap-[6px] z-[70]"
-            aria-label="Toggle navigation menu"
-          >
-            <span
-              className={`block w-6 h-[2px] bg-white transition-all duration-300 origin-center ${
-                isOpen ? "rotate-45 translate-y-[8px]" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-[2px] bg-white transition-all duration-300 ${
-                isOpen ? "opacity-0 scale-0" : ""
-              }`}
-            />
-            <span
-              className={`block w-6 h-[2px] bg-white transition-all duration-300 origin-center ${
-                isOpen ? "-rotate-45 -translate-y-[8px]" : ""
-              }`}
-            />
-          </button>
+          <div className="pt-6 border-t border-[#e8eaed] flex flex-col gap-3">
+            <a
+              href={personalInfo.resumePath}
+              download
+              className="w-full text-center py-3 bg-[#1a73e8] text-white rounded-full font-semibold shadow-sm hover:bg-[#1557b0] transition-colors flex items-center justify-center gap-2"
+            >
+              <Download size={15} />
+              <span>Download Resume</span>
+              <Download size={15} />
+            </a>
+          </div>
         </div>
-      </header>
+      )}
     </>
   );
 }
-
-export default Navbar;

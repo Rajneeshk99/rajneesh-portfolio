@@ -1,166 +1,190 @@
-import { useRef } from "react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Layers
+} from "lucide-react";
+import { Github } from "./Icons";
+import { projects, projectCategories } from "../data/portfolio";
+
+import omegaCover from "../assets/omega-cover.png";
+import cuimsCover from "../assets/cuims-cover.png";
 import womenSafetyCover from "../assets/women-safety/cover.png";
-import cyberSecurityCover from "../assets/cyber-security/cover.png";
-import hairDetectionCover from "../assets/hair-detection/cover.png";
+import airQualityCover from "../assets/air-quality-cover.png";
 
-const projects = [
-  {
-    title: "Women Safety App",
-    description: "React Native app featuring one-tap SOS alerts, real-time risk level monitoring, Safe Zones, and offline data storage.",
-    path: "/projects/women-safety",
-    image: womenSafetyCover,
-    accent: "purple",
-    glow: "rgba(168, 85, 247, 0.15)", // Purple
-  },
-  {
-    title: "Cyber Security",
-    description: "ML-based system for real-time cyber threat detection. Achieved 85-95% accuracy using optimized machine learning models.",
-    path: "/projects/cyber-security",
-    image: cyberSecurityCover,
-    accent: "emerald",
-    glow: "rgba(16, 185, 129, 0.15)", // Emerald
-  },
-  {
-    title: "Hair Detection AI",
-    description: "AI-based system using image processing and OpenCV for analyzing hair density, classification, and predicting hair health.",
-    path: "/projects/hair-detection",
-    image: hairDetectionCover,
-    accent: "amber",
-    glow: "rgba(245, 158, 11, 0.15)", // Amber
-  },
-];
-
-function Card({ project, index, progress, range, targetScale }) {
-  const containerRef = useRef(null);
-
-  // Parallax the image internally as you scroll past the card
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "start start"],
-  });
-
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.3, 1]);
-  
-  // Scale down the card when the next card overlaps it
-  const scale = useTransform(progress, range, [1, targetScale]);
-  // Darken the card slightly when it's pushed back
-  const opacity = useTransform(progress, range, [1, 0.5]);
-
-  return (
-    <div 
-      ref={containerRef} 
-      className="h-screen flex items-center justify-center sticky top-0 px-6 md:px-12"
-    >
-      <motion.div
-        style={{ 
-          scale,
-          opacity,
-          top: `calc(-5vh + ${index * 30}px)` 
-        }}
-        className="w-full max-w-6xl h-[600px] md:h-[700px] bg-[#0a0a0a] border border-white/10 rounded-[32px] md:rounded-[48px] overflow-hidden relative shadow-2xl origin-top flex flex-col lg:flex-row group"
-      >
-        {/* Glow Effect */}
-        <div 
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-          style={{ background: `radial-gradient(circle at 50% 0%, ${project.glow}, transparent 70%)` }}
-        />
-
-        {/* Text Section */}
-        <div className="flex-1 p-10 md:p-16 flex flex-col justify-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-gray-500 uppercase tracking-[4px] text-sm font-semibold mb-4">
-              Project 0{index + 1}
-            </p>
-            <h3 className="text-4xl md:text-6xl font-black mb-6 leading-[1.1]">
-              {project.title}
-            </h3>
-            <p className="text-lg md:text-xl text-gray-400 leading-relaxed mb-10 max-w-lg">
-              {project.description}
-            </p>
-
-            <Link
-              to={project.path}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-black font-semibold text-[17px] hover:bg-gray-200 hover:scale-105 transition-all duration-300"
-            >
-              View Case Study
-              <span>→</span>
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Image Section */}
-        <div className="flex-1 relative overflow-hidden bg-[#111] h-1/2 lg:h-full border-l border-white/5">
-          <motion.div
-            style={{ scale: imageScale }}
-            className="w-full h-full"
-          >
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover object-center grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
-            />
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
+const coverImages = {
+  "omega-energy": omegaCover,
+  "cuims-automation": cuimsCover,
+  "women-safety": womenSafetyCover,
+  "air-quality": airQualityCover,
+};
 
 export default function FeaturedProjects() {
-  const containerRef = useRef(null);
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"]
+  const [activeFilter, setActiveFilter] = useState("All Projects");
+
+  // Filtered list for the 4-cards grid
+  const filteredProjects = projects.filter((project) => {
+    if (activeFilter === "All Projects") return true;
+    return project.filterCategory === activeFilter || project.category === activeFilter;
   });
 
   return (
-    <section
-      id="projects"
-      className="bg-[#050505] text-white pt-32 pb-12 relative"
-    >
-      {/* Sticky Header */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 relative z-20">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center md:text-left"
-        >
-          <p className="uppercase tracking-[6px] text-gray-500 text-sm font-bold mb-4">
-            Selected Works
-          </p>
-          <h2 className="text-5xl md:text-7xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
-            Featured Projects.
-          </h2>
-        </motion.div>
-      </div>
+    <section id="projects" className="py-20 md:py-28 bg-white border-t border-[#e8eaed]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
 
-      {/* Stacked Cards Container */}
-      <div ref={containerRef} className="relative mt-24">
-        {projects.map((project, index) => {
-          // Calculate the target scale based on how many cards come after this one
-          const targetScale = 1 - (projects.length - index) * 0.05;
-          return (
-            <Card
-              key={index}
-              index={index}
-              project={project}
-              progress={scrollYProgress}
-              // The range indicates when this specific card should start shrinking
-              range={[index * 0.33, 1]}
-              targetScale={targetScale}
-            />
-          );
-        })}
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1a73e8] bg-[#e8f0fe] px-3.5 py-1 rounded-full">
+              FEATURED PROJECTS
+            </span>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[42px] font-black text-[#202124] tracking-tight leading-[1.15]">
+              Engineering ideas into real-world solutions.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#5f6368] leading-relaxed">
+              From building digital products to automating software testing and developing embedded systems, I explore engineering through projects that solve practical problems.
+            </p>
+          </div>
+
+          {/* Quick link indicator */}
+          <div className="hidden md:flex items-center gap-2 text-xs text-[#80868b] font-medium">
+            <span>{projects.length} Engineering Case Studies</span>
+          </div>
+        </div>
+
+        {/* Working Category Filters */}
+        <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-[#f1f3f4] mb-10">
+          {projectCategories.map((cat) => {
+            const isActive = activeFilter === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveFilter(cat)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${isActive
+                  ? "bg-[#1a73e8] text-white shadow-sm"
+                  : "bg-[#f8f9fa] text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] border border-[#e8eaed]"
+                  }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 4 CARDS SHOWCASE GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => {
+              const cardCover = coverImages[project.id];
+              return (
+                <motion.article
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  className="group bg-white border border-[#e8eaed] hover:border-[#bdc1c6] rounded-[24px] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-[0_8px_28px_rgba(60,64,67,0.08)]"
+                >
+                  <Link to={project.path} className="block">
+                    {/* Visual Media Header */}
+                    <div className="relative aspect-[16/10] bg-white overflow-hidden border-b border-[#f1f3f4]">
+                      {cardCover ? (
+                        <img
+                          src={cardCover}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-white/40">
+                          <Layers size={32} />
+                        </div>
+                      )}
+
+                      {/* Category Badge on top of image */}
+                      <div className="absolute top-3 left-3">
+                        <span className="inline-block text-[10.5px] font-bold bg-white/95 backdrop-blur-md text-[#202124] px-2.5 py-1 rounded-full shadow-xs border border-[#e8eaed]">
+                          {project.subCategory ? project.subCategory.split("|")[0].trim() : project.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="p-5">
+                      <h3 className="text-base sm:text-lg font-bold text-[#202124] tracking-tight group-hover:text-[#1a73e8] transition-colors leading-snug">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#5f6368] leading-relaxed line-clamp-3">
+                        {project.shortDescription}
+                      </p>
+
+                      {/* Tech Pills */}
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.technologies.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[10.5px] font-medium bg-[#f8f9fa] border border-[#e8eaed] text-[#3c4043] px-2.5 py-0.5 rounded-md"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 3 && (
+                          <span className="text-[10px] font-medium text-[#80868b] px-1 py-0.5">
+                            +{project.technologies.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </Link>
+
+                  {/* Card Actions Bottom Strip */}
+                  <div className="px-5 py-3.5 border-t border-[#f1f3f4] bg-[#fafafa] flex items-center justify-between">
+                    <Link
+                      to={project.path}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1a73e8] hover:text-[#1557b0] transition-colors group/btn"
+                    >
+                      <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                      <span>View Project</span>
+                    </Link>
+
+                    <div className="flex items-center gap-1.5">
+                      {project.liveDemo && (
+                        <a
+                          href={project.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 text-[#1a73e8] hover:text-[#1557b0] hover:bg-white rounded-lg transition-colors border border-transparent hover:border-[#e8eaed]"
+                          aria-label={`Live Demo for ${project.title}`}
+                          title="Live Demo"
+                        >
+                          <ExternalLink size={15} />
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 text-[#5f6368] hover:text-[#202124] hover:bg-white rounded-lg transition-colors border border-transparent hover:border-[#e8eaed]"
+                          aria-label={`GitHub source code for ${project.title}`}
+                          title="GitHub Repository"
+                        >
+                          <Github size={16} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+
       </div>
     </section>
   );

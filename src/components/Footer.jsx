@@ -1,43 +1,14 @@
-function Footer() {
+import { personalInfo } from "../data/portfolio";
+
+export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#050505] text-gray-500 py-10 px-6 md:px-8 border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
-          <p className="text-sm tracking-wide text-gray-400">
-            Rajneesh Kumar
-          </p>
-          <span className="hidden sm:block text-gray-700">·</span>
-          <p className="text-sm text-gray-600">
-            © {currentYear} All rights reserved.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-6">
-          <a
-            href="https://github.com/Rajneeshk99"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-gray-600 hover:text-purple-400 transition-colors duration-300"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/rajneesh-kumar-80841b353/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-gray-600 hover:text-purple-400 transition-colors duration-300"
-          >
-            LinkedIn
-          </a>
-          <span className="text-xs text-gray-700">
-            Built with React + Vite
-          </span>
-        </div>
+    <footer className="bg-white border-t border-[#e8eaed] py-8 px-5 sm:px-8 text-[#80868b]">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <p>© {currentYear} {personalInfo.name}. All rights reserved.</p>
+        <p>Built with React & modern engineering principles.</p>
       </div>
     </footer>
   );
 }
-
-export default Footer;

@@ -1,40 +1,34 @@
-import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import ScrollToTop from "./components/ScrollToTop";
-import ScrollProgress from "./components/ScrollProgress";
 import SmoothScroll from "./components/SmoothScroll";
 
 import Home from "./pages/Home";
+import OmegaEnergy from "./pages/projects/OmegaEnergy";
+import CuimsAutomation from "./pages/projects/CuimsAutomation";
+import WomenSafetySystem from "./pages/projects/WomenSafetySystem";
 import WomenSafety from "./pages/projects/WomenSafety";
-import CyberSecurity from "./pages/projects/CyberSecurity";
-import HairDetection from "./pages/projects/HairDetection";
-import IntroScreen from "./components/IntroScreen";
+import AirQuality from "./pages/projects/AirQuality";
+import ProjectDetail from "./pages/projects/ProjectDetail";
 
 function App() {
-  const [hasEntered, setHasEntered] = useState(() => {
-    // Determine synchronously on initial render to prevent layout flashing
-    return !!sessionStorage.getItem("introPlayed");
-  });
-
-  const handleEnter = () => {
-    sessionStorage.setItem("introPlayed", "true");
-    setHasEntered(true);
-  };
-
   return (
     <BrowserRouter>
-      {!hasEntered && <IntroScreen onEnter={handleEnter} />}
-      
       <SmoothScroll>
         <ScrollToTop />
-        <ScrollProgress />
 
         <Routes>
           <Route path="/" element={<Home />} />
+          
+          {/* Dedicated Project Case Study Routes */}
+          <Route path="/projects/omega-energy" element={<OmegaEnergy />} />
+          <Route path="/projects/cuims-automation" element={<CuimsAutomation />} />
+          <Route path="/projects/women-safety-system" element={<WomenSafetySystem />} />
           <Route path="/projects/women-safety" element={<WomenSafety />} />
-          <Route path="/projects/cyber-security" element={<CyberSecurity />} />
-          <Route path="/projects/hair-detection" element={<HairDetection />} />
+          <Route path="/projects/air-quality-monitoring" element={<AirQuality />} />
+          <Route path="/projects/air-quality" element={<AirQuality />} />
+
+          {/* Dynamic Project Fallback Route */}
+          <Route path="/projects/:projectId" element={<ProjectDetail />} />
         </Routes>
       </SmoothScroll>
     </BrowserRouter>

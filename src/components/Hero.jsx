@@ -1,196 +1,197 @@
-import { useRef, useState, useEffect } from "react";
-import profile from "../assets/Rajneesh.png";
-import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
+import { motion } from "framer-motion";
+import { ArrowRight, Download, MapPin, GraduationCap } from "lucide-react";
+import { Github, Linkedin, LeetCode, HackerRank, MailIcon } from "./Icons";
+import { personalInfo, socialLinks } from "../data/portfolio";
+import rajneeshPhoto from "../assets/Rajneesh.png";
 
-function Hero() {
-  const containerRef = useRef(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 });
-
-  function handleMouseMove({ currentTarget, clientX, clientY }) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  // Dynamic spotlight background that follows mouse
-  const background = useMotionTemplate`radial-gradient(800px circle at ${smoothX}px ${smoothY}px, rgba(147, 51, 234, 0.15), transparent 80%)`;
-
-  // Letter animation variants for the name
-  const letterVariants = {
-    hidden: { opacity: 0, y: 50, filter: "blur(10px)", rotateX: -90 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      rotateX: 0,
-      transition: {
-        delay: i * 0.08,
-        duration: 0.8,
-        type: "spring",
-        damping: 12,
-      },
-    }),
-  };
-
-  const name = "RAJNEESH";
-
+export default function Hero() {
   return (
     <section
       id="home"
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      className="relative min-h-screen bg-[#050505] text-white pt-20 overflow-hidden"
+      className="relative min-h-[calc(100vh-2rem)] flex items-center pt-24 pb-10 md:pt-28 md:pb-14 px-5 sm:px-8 bg-white overflow-hidden"
     >
-      {/* Interactive Spotlight Background */}
-      <motion.div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{ background }}
-      />
+      {/* Background Soft Organic Pastel Blobs matching the reference design */}
+      <div className="absolute top-1/2 -right-16 -translate-y-1/2 w-[540px] h-[500px] bg-gradient-to-tr from-[#dbeafe]/70 via-[#e0e7ff]/60 to-[#f3e8ff]/40 rounded-[90px] rotate-[-14deg] blur-2xl pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-1/4 w-[380px] h-[380px] bg-blue-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute -bottom-10 left-1/4 w-[300px] h-[300px] bg-indigo-50/50 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      {/* Cybernetic Grid Background */}
-      <div
-        className="absolute inset-0 z-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-          transform: "perspective(1000px) rotateX(60deg) translateY(-100px) scale(2.5)",
-          transformOrigin: "top center",
-        }}
-      />
-      {/* Grid fade out at top */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent z-0" />
-
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto h-[calc(100vh-64px)] px-6 md:px-12 flex items-center relative z-30">
-        
-        {/* Left Content */}
-        <div className="max-w-2xl relative z-20">
+      <div className="max-w-6xl mx-auto w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
-          {/* Animated Skill Pills */}
-          <div className="flex gap-3 flex-wrap">
-            {["Software Engineer", "AI & ML Builder", "Mobile App Developer"].map((label, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, scale: 0.8, x: -20 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }}
-                transition={{ delay: 0.2 + i * 0.1, type: "spring" }}
-                whileHover={{ scale: 1.05 }}
-                className="group relative px-4 py-2 rounded-full overflow-hidden cursor-default"
-              >
-                <div className="absolute inset-0 bg-white/5 border border-white/10 rounded-full group-hover:border-purple-500/50 transition-colors" />
-                
-                {/* Sweep animation inside pill on hover */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-500/20 to-transparent -translate-x-full group-hover:animate-[scan_1.5s_ease-in-out_infinite]" />
-                
-                <span className="relative z-10 text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
-                  {label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Glitch / Staggered Name Reveal */}
-          <h1 className="relative mt-8 text-[56px] sm:text-[72px] md:text-[92px] xl:text-[110px] leading-[0.85] font-black tracking-tight perspective-[1000px]">
-            <div className="flex overflow-hidden pb-4">
-              {name.split("").map((letter, i) => (
-                <motion.span
-                  key={i}
-                  custom={i}
-                  initial="hidden"
-                  animate="visible"
-                  variants={letterVariants}
-                  className="bg-gradient-to-b from-white via-white to-purple-400 bg-clip-text text-transparent inline-block"
-                >
-                  {letter}
-                </motion.span>
-              ))}
+          {/* Left Column: Introduction & Call-to-actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 flex flex-col items-start"
+          >
+            {/* Status pill badge with green dot */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f1f3f4] border border-[#e8eaed] text-[13px] font-medium text-[#3c4043] mb-4 shadow-2xs">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#34a853] animate-pulse" />
+              <span>{personalInfo.status}</span>
             </div>
-            <motion.span
-              initial={{ opacity: 0, clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }}
-              animate={{ opacity: 1, clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)" }}
-              transition={{ delay: 0.8, duration: 1, ease: "circOut" }}
-              className="text-white block"
-            >
-              KUMAR
-            </motion.span>
-          </h1>
 
-          {/* Subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="mt-8 relative"
-          >
-            <div className="absolute -left-6 top-0 bottom-0 w-[2px] bg-gradient-to-b from-purple-500 to-transparent" />
-            <p className="text-lg sm:text-2xl leading-relaxed text-gray-400 max-w-xl font-light">
-              Solving real-world problems through
-              <br className="hidden sm:block" />
-              <span className="text-white font-medium"> AI, machine learning</span> & <span className="text-white font-medium">scalable software</span>.
+            {/* Greeting & Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#202124] tracking-tight leading-[1.12]">
+              Hi, I&apos;m{" "}
+              <span className="text-[#1a73e8]">Rajneesh Kumar</span>
+              <span className="text-[#202124]">.</span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="mt-3 text-lg sm:text-[22px] font-bold text-[#202124] tracking-tight">
+              {personalInfo.subtitle}
             </p>
-          </motion.div>
 
-          {/* Futuristic Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-5 mt-10"
-          >
-            <a
-              href="#projects"
-              className="group relative px-8 py-4 rounded-full overflow-hidden bg-purple-600 text-white font-semibold text-[17px] text-center isolate"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out -z-10 rounded-full" />
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                Explore My Work
-                <motion.span
-                  animate={{ x: [0, 4, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.5 }}
-                >
-                  →
-                </motion.span>
+            {/* Narrative summary */}
+            <p className="mt-3.5 text-sm sm:text-base text-[#5f6368] leading-relaxed max-w-xl">
+              {personalInfo.summary}
+            </p>
+
+            {/* Location & University Tag Pills */}
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 bg-[#f8f9fa] border border-[#e8eaed] px-3 py-1.5 rounded-full text-[#3c4043] font-medium shadow-2xs">
+                <MapPin size={14} className="text-[#1a73e8]" />
+                {personalInfo.location}
               </span>
-            </a>
+              <span className="inline-flex items-center gap-1.5 bg-[#e8f0fe] border border-[#d2e3fc] px-3.5 py-1.5 rounded-full text-[#1a73e8] font-semibold text-xs shadow-2xs">
+                <GraduationCap size={15} />
+                Chandigarh University (CSE)
+              </span>
+            </div>
 
-            <a
-              href="#contact"
-              className="group relative px-8 py-4 rounded-full overflow-hidden border border-white/20 text-white font-semibold text-[17px] text-center isolate hover:border-purple-500/50 transition-colors duration-500"
-            >
-              <div className="absolute inset-0 bg-purple-500/10 translate-y-[100%] group-hover:translate-y-0 transition-transform duration-500 ease-out -z-10 rounded-full" />
-              <span className="relative z-10">Get In Touch</span>
-            </a>
+            {/* Action Buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+              <a
+                href="#projects"
+                className="inline-flex items-center justify-center gap-2 bg-[#1a73e8] hover:bg-[#1557b0] text-white text-sm font-semibold px-6 py-3 rounded-full transition-all duration-200 shadow-sm hover:shadow"
+              >
+                <span>View My Projects</span>
+                <ArrowRight size={16} />
+              </a>
+
+              <a
+                href={personalInfo.resumePath}
+                download
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#f8f9fa] text-[#202124] border border-[#dadce0] hover:border-[#bdc1c6] text-sm font-semibold px-6 py-3 rounded-full transition-all duration-200 shadow-xs"
+              >
+                <Download size={15} className="text-[#5f6368]" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            {/* Social Connect Line matching reference image icon square buttons */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
+              <span className="text-xs sm:text-[13px] font-medium text-[#5f6368] mr-1">
+                Connect with me:
+              </span>
+
+              {/* GitHub */}
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white border border-[#e8f0fe] shadow-[0_4px_16px_rgba(200,215,250,0.45)] hover:shadow-[0_6px_20px_rgba(180,200,245,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center"
+                aria-label="GitHub Profile"
+                title="GitHub"
+              >
+                <Github size={21} />
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white border border-[#e8f0fe] shadow-[0_4px_16px_rgba(200,215,250,0.45)] hover:shadow-[0_6px_20px_rgba(180,200,245,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn"
+              >
+                <Linkedin size={21} />
+              </a>
+
+              {/* LeetCode */}
+              <a
+                href={socialLinks.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white border border-[#e8f0fe] shadow-[0_4px_16px_rgba(200,215,250,0.45)] hover:shadow-[0_6px_20px_rgba(180,200,245,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center"
+                aria-label="LeetCode Profile"
+                title="LeetCode"
+              >
+                <LeetCode size={22} />
+              </a>
+
+              {/* HackerRank */}
+              <a
+                href={socialLinks.hackerrank}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white border border-[#e8f0fe] shadow-[0_4px_16px_rgba(200,215,250,0.45)] hover:shadow-[0_6px_20px_rgba(180,200,245,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center"
+                aria-label="HackerRank Profile"
+                title="HackerRank"
+              >
+                <HackerRank size={22} />
+              </a>
+
+              {/* Email */}
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-[18px] bg-white border border-[#e8f0fe] shadow-[0_4px_16px_rgba(200,215,250,0.45)] hover:shadow-[0_6px_20px_rgba(180,200,245,0.6)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center"
+                aria-label="Email"
+                title="Send Email"
+              >
+                <MailIcon size={21} />
+              </a>
+            </div>
+
           </motion.div>
+
+          {/* Right Column: Profile Card with Organic Backdrop */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-[340px] sm:max-w-[370px]">
+              {/* Elevated Modern Card */}
+              <div className="relative bg-white border border-[#dadce0] rounded-[36px] p-4 shadow-[0_12px_40px_rgba(60,64,67,0.08)] overflow-hidden">
+                
+                {/* Photo container */}
+                <div className="relative rounded-[26px] overflow-hidden bg-white aspect-[4/4.5] flex items-center justify-center">
+                  <img
+                    src={rajneeshPhoto}
+                    alt="Rajneesh Kumar"
+                    className="w-full h-full object-cover object-top"
+                    loading="eager"
+                  />
+                </div>
+                
+                {/* Bottom Information Row matching reference image */}
+                <div className="mt-3.5 px-2 py-1 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-base font-bold text-[#202124]">
+                      Rajneesh Kumar
+                    </h3>
+                    <p className="text-xs text-[#5f6368]">
+                      Software Engineering Student
+                    </p>
+                  </div>
+                  
+                  {/* Badge: </> B.Tech CSE */}
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a73e8] bg-[#e8f0fe] border border-[#d2e3fc] px-3 py-1.5 rounded-full whitespace-nowrap">
+                    <span className="font-mono font-bold text-[11px]">&lt;/&gt;</span>
+                    <span>B.Tech CSE</span>
+                  </span>
+                </div>
+
+              </div>
+            </div>
+          </motion.div>
+
         </div>
       </div>
-
-      {/* Original Profile Image */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{
-          duration: 1.2,
-          delay: 0.5,
-          ease: "easeOut"
-        }}
-        className="absolute right-0 top-12 z-10 hidden md:block"
-      >
-        <img
-          src={profile}
-          alt="Rajneesh Kumar"
-          className="w-[380px] xl:w-[800px] object-contain select-none relative z-10"
-          draggable="false"
-        />
-      </motion.div>
-
     </section>
   );
 }
-
-export default Hero;
