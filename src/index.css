@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
 @import "tailwindcss";
 
 @layer base {
@@ -21,7 +25,10 @@
 
   html {
     scroll-behavior: smooth;
+<<<<<<< HEAD
     scroll-padding-top: 6rem;
+=======
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: var(--text-primary);
     background-color: var(--bg-white);
@@ -36,7 +43,11 @@
     min-height: 100vh;
     background-color: var(--bg-white);
     color: var(--text-primary);
+<<<<<<< HEAD
     overflow-x: clip;
+=======
+    overflow-x: hidden;
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
   }
 
   * {
@@ -44,6 +55,7 @@
   }
 }
 
+<<<<<<< HEAD
 /* Fluid typography & layout primitives */
 .heading-hero {
   font-size: clamp(2.125rem, 4.4vw, 3.5rem);
@@ -85,6 +97,8 @@
   }
 }
 
+=======
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
 /* Subtle modern scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

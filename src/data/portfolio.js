@@ -24,9 +24,15 @@ export const socialLinks = {
 
 export const navLinks = [
   { label: "Home", href: "#home" },
+<<<<<<< HEAD
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "About", href: "#about" },
+=======
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
@@ -264,6 +270,7 @@ export const projects = [
 
 export const skillsData = {
   "Programming Languages": [
+<<<<<<< HEAD
     { name: "C", verified: true },
     { name: "C++", verified: true },
     { name: "Java", verified: true },
@@ -271,12 +278,22 @@ export const skillsData = {
     { name: "JavaScript", verified: true }
   ],
   "Frontend Development": [
+=======
+    { name: "C++", verified: true },
+    { name: "Python", verified: true },
+    { name: "Java", verified: true },
+    { name: "JavaScript", verified: true },
+    { name: "C", verified: true }
+  ],
+  "Web & Mobile Development": [
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
     { name: "React.js", verified: true },
     { name: "React Native (Expo)", verified: true },
     { name: "HTML5 & Semantic Markup", verified: true },
     { name: "CSS3 & Modern Layouts", verified: true },
     { name: "Tailwind CSS", verified: true }
   ],
+<<<<<<< HEAD
   "Backend & Databases": [
     { name: "Node.js & Express.js", verified: true },
     { name: "REST APIs", verified: true },
@@ -305,6 +322,26 @@ export const skillsData = {
     { name: "IoT & Sensor Telemetry", verified: true },
     { name: "Sensor Integration", verified: true }
   ],
+=======
+  "Database & Backend": [
+    { name: "Node.js & Express", verified: true },
+    { name: "SQL & Relational Design", verified: true },
+    { name: "MySQL", verified: true },
+    { name: "MongoDB", verified: true },
+    { name: "Supabase", verified: true }
+  ],
+  "AI, Vision & Embedded": [
+    { name: "Machine Learning Foundations", verified: true },
+    { name: "OpenCV & Computer Vision", verified: true },
+    { name: "IoT & Sensor Telemetry", verified: true },
+    { name: "Generative AI & Prompt Design", verified: true }
+  ],
+  "Testing & Quality Assurance": [
+    { name: "Cypress Automated Testing", verified: true },
+    { name: "Unit & Integration Testing", verified: true },
+    { name: "Code Review & Refactoring", verified: true }
+  ],
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
   "Tools & Developer Workflow": [
     { name: "Git & GitHub", verified: true },
     { name: "VS Code", verified: true },

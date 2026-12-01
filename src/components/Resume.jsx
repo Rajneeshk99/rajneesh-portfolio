@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 import { personalInfo } from "../data/portfolio";
+<<<<<<< HEAD
 import { FileText, Download, ArrowRight } from "lucide-react";
+=======
+import { FileText, Download, CheckCircle2, ArrowRight } from "lucide-react";
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
 
 export default function Resume() {
   return (

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import { ReactLenis } from "lenis/react";
 
@@ -20,15 +21,28 @@ export default function SmoothScroll({ children }) {
     return children;
   }
 
+=======
+import { ReactLenis } from "lenis/react";
+
+export default function SmoothScroll({ children }) {
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
   return (
     <ReactLenis
       root
       options={{
+<<<<<<< HEAD
         duration: 1.05,
+=======
+        duration: 1.2,
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
         smoothWheel: true,
       }}
     >
       {children}
     </ReactLenis>
   );
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
