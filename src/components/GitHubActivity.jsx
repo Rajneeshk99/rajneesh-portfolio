@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
 import { socialLinks } from "../data/portfolio";
-<<<<<<< HEAD
 import { ExternalLink, Code2 } from "lucide-react";
-=======
-import { GitPullRequest, Star, ExternalLink, Code2 } from "lucide-react";
->>>>>>> b68a99862a90400939adf330cf9d10274e59b1b3
 import { Github } from "./Icons";
 
 export default function GitHubActivity() {
